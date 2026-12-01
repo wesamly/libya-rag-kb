@@ -198,9 +198,10 @@ class KnowledgeBaseController extends Controller
                 'retrieved_article_ids' => $retrieved_ids,
             ]);
 
-            // 2. Fetch slugs for the source links
-            $sources = Article::whereIn('id', $retrieved_ids)
-                            ->get(['id', 'title', 'slug']);
+            // 2. Show source links only when the assistant gave an answer.
+            $sources = ($aiData['has_answer'] ?? true) && $retrieved_ids !== []
+                ? Article::whereIn('id', $retrieved_ids)->get(['id', 'title', 'slug'])
+                : [];
 
             return response()->json([
                 'answer' => $answer,

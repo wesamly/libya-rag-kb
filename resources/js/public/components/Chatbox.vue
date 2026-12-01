@@ -32,7 +32,7 @@
             <span v-html="msg.content"></span>
             
             <!-- Sources (for assistant replies) -->
-            <div v-if="msg.role === 'assistant' && msg.sources" class="mt-3">
+            <div v-if="msg.role === 'assistant' && msg.sources?.length" class="mt-3">
               <hr class="my-2">
               <small class="fw-bold d-block mb-1">Sources:</small>
               <ul class="list-unstyled mb-0">
