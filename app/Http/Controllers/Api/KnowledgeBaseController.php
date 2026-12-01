@@ -92,16 +92,19 @@ class KnowledgeBaseController extends Controller
 
         $toc = $result['toc'];
 
-        $breadcrumb = [
-            ['name' => 'Home', 'slug' => '/'],
-            ['name' => $article->category->name, 'slug' => '/categories/' . $article->category->slug],
-            ['name' => $article->title, 'slug' => null],
-        ];
+        $category = $article->category;
+        $categoryDetails = $category ? ['name' => $category->name, 'slug' => $category->slug] : null;
+
+        $breadcrumb = [['name' => 'Home', 'slug' => '/']];
+        if ($categoryDetails !== null) {
+            $breadcrumb[] = ['name' => $categoryDetails['name'], 'slug' => '/categories/' . $categoryDetails['slug']];
+        }
+        $breadcrumb[] = ['name' => $article->title, 'slug' => null];
 
         return response()->json([
             'article' => [
                 'title' => $article->title,
-                'category' => ['name' => $article->category->name, 'slug' => $article->category->slug],
+                'category' => $categoryDetails,
                 'breadcrumb' => $breadcrumb,
                 'last_updated' => $article->updated_at->format('F d, Y'),
                 'read_time' => ceil(str_word_count(strip_tags($article->content)) / 200) . ' min read',
